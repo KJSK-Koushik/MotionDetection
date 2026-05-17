@@ -65,6 +65,22 @@ yarn-error.log
 # testing
 /coverage
 
+# Python backend
+backend/__pycache__/
+backend/venv/
+backend/.venv/
+backend/env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Android build output (keep gradle wrapper)
+android/app/build/
+android/build/
+
+# Gradle project-local cache (separate from wrapper)
+android/.gradle/
+
 # Yarn
 .yarn/*
 !.yarn/patches

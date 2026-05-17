@@ -1,0 +1,26 @@
+diff --git a/android/src/main/java/com/mrousavy/camera/react/CameraDevicesManager.kt b/android/src/main/java/com/mrousavy/camera/react/CameraDevicesManager.kt
+index 1234567..abcdefg 100644
+--- a/android/src/main/java/com/mrousavy/camera/react/CameraDevicesManager.kt
++++ b/android/src/main/java/com/mrousavy/camera/react/CameraDevicesManager.kt
+@@ -70,6 +70,7 @@ class CameraDevicesManager(private val reactContext: ReactApplicationContext) :
+         extensionsManager = ExtensionsManager.getInstanceAsync(reactContext, cameraProvider!!).await(executor)
+         Log.i(TAG, "Successfully initialized!")
++        sendAvailableDevicesChangedEvent()
+       } catch (error: Throwable) {
+         Log.e(TAG, "Failed to initialize ProcessCameraProvider/ExtensionsManager! Error: ${error.message}", error)
+       }
+@@ -91,8 +92,13 @@ class CameraDevicesManager(private val reactContext: ReactApplicationContext) :
+     val extensionsManager = extensionsManager ?: return devices
+
+     cameraProvider.availableCameraInfos.forEach { cameraInfo ->
+-      val device = CameraDeviceDetails(cameraInfo, extensionsManager)
+-      devices.pushMap(device.toMap())
++      try {
++        val device = CameraDeviceDetails(cameraInfo, extensionsManager)
++        devices.pushMap(device.toMap())
++      } catch (e: Throwable) {
++        Log.w(TAG, "Skipping camera device due to error: ${e.message}")
++      }
+     }
+     return devices
+   }
